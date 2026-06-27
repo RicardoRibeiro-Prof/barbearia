@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Barbearia Prime | Corte Masculino e Barba</title>
+
+  <style>
+    :root {
+      --preto: #111;
+      --preto-card: #1c1c1c;
+      --dourado: #d4a24c;
+      --dourado-claro: #f0bd63;
+      --verde-whatsapp: #25d366;
+      --verde-whatsapp-hover: #1ebe5d;
+      --branco: #fff;
+      --cinza: #ccc;
+      --borda: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--preto);
+      color: var(--branco);
+      line-height: 1.6;
+    }
+
+    .topo {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)),
+        url("https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1400&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .menu {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--dourado);
+      font-size: 28px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .links-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .links-menu a {
+      color: var(--branco);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .links-menu a:hover {
+      color: var(--dourado);
+    }
+
+    .botao-menu {
+      text-decoration: none;
+      background-color: var(--dourado);
+      color: #111;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .botao-menu:hover {
+      background-color: var(--dourado-claro);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-conteudo {
+      max-width: 650px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: rgba(212, 162, 76, 0.15);
+      color: var(--dourado);
+      border: 1px solid var(--dourado);
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #ddd;
+      font-size: 19px;
+      margin-bottom: 28px;
+    }
+
+    .acoes-hero {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .botao-principal {
+      display: inline-block;
+      text-decoration: none;
+      background-color: var(--verde-whatsapp);
+      color: var(--branco);
+      padding: 15px 26px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .botao-principal:hover {
+      background-color: var(--verde-whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    .botao-secundario {
+      display: inline-block;
+      text-decoration: none;
+      background-color: transparent;
+      color: var(--dourado);
+      border: 1px solid var(--dourado);
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .botao-secundario:hover {
+      background-color: var(--dourado);
+      color: #111;
+      transform: translateY(-2px);
+    }
+
+    .aviso-rapido {
+      margin-top: 16px;
+      color: var(--cinza);
+      font-size: 15px;
+    }
+
+    .secao {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 46px 0;
+      text-align: center;
+    }
+
+    .secao h2 {
+      color: var(--dourado);
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .subtitulo {
+      color: var(--cinza);
+      font-size: 17px;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--preto-card);
+      border: 1px solid var(--borda);
+      padding: 26px 22px;
+      border-radius: 14px;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--dourado);
+    }
+
+    .card h3 {
+      color: var(--branco);
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+
+    .card p {
+      color: var(--cinza);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .card strong {
+      color: var(--dourado);
+      font-size: 20px;
+    }
+
+    .beneficios-grid,
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .beneficio-card,
+    .depoimento-card {
+      background-color: var(--preto-card);
+      border: 1px solid var(--borda);
+      padding: 26px 24px;
+      border-radius: 14px;
+      transition: 0.3s;
+    }
+
+    .beneficio-card:hover,
+    .depoimento-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--dourado);
+    }
+
+    .beneficio-card h3 {
+      color: var(--dourado);
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .beneficio-card p,
+    .depoimento-card p {
+      color: var(--cinza);
+      font-size: 16px;
+    }
+
+    .depoimento-card p {
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .depoimento-card strong {
+      color: var(--dourado);
+      font-size: 16px;
+    }
+
+    .galeria {
+      padding-top: 42px;
+    }
+
+    .fotos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .foto {
+      height: 245px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--borda);
+      background-color: var(--preto-card);
+      position: relative;
+    }
+
+    .foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.4s;
+    }
+
+    .foto img:hover {
+      transform: scale(1.08);
+    }
+
+    .foto.sem-imagem::after {
+      content: "Adicione sua foto aqui";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dourado);
+      font-weight: bold;
+      background-color: var(--preto-card);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .destaque {
+      background-color: #181818;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .destaque .conteudo-destaque {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .horarios {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .horario-card {
+      background-color: var(--preto);
+      border: 1px solid var(--borda);
+      padding: 22px;
+      border-radius: 14px;
+    }
+
+    .horario-card h3 {
+      color: var(--dourado);
+      margin-bottom: 8px;
+    }
+
+    .horario-card p {
+      color: #ddd;
+    }
+
+    .localizacao-box {
+      background-color: var(--preto-card);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .localizacao-box p {
+      color: #ddd;
+      font-size: 18px;
+      margin-bottom: 22px;
+    }
+
+    .mapa {
+      width: 100%;
+      height: 310px;
+      border: 0;
+      border-radius: 14px;
+      margin: 18px 0 24px;
+      filter: grayscale(20%);
+    }
+
+    .botao-mapa {
+      display: inline-block;
+      text-decoration: none;
+      background-color: var(--dourado);
+      color: #111;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .botao-mapa:hover {
+      background-color: var(--dourado-claro);
+      transform: translateY(-2px);
+    }
+
+    .chamada-final {
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.82)),
+        url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=80");
+      background-size: cover;
+      background-position: center;
+      padding: 58px 20px;
+      text-align: center;
+    }
+
+    .chamada-final h2 {
+      color: var(--dourado);
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .chamada-final p {
+      color: #ddd;
+      max-width: 700px;
+      margin: 0 auto 28px;
+      font-size: 18px;
+    }
+
+    footer {
+      background-color: #000;
+      text-align: center;
+      padding: 22px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .botao-flutuante {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background-color: var(--verde-whatsapp);
+      color: var(--branco);
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.45);
+      z-index: 999;
+      transition: 0.3s;
+    }
+
+    .botao-flutuante:hover {
+      background-color: var(--verde-whatsapp-hover);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 950px) {
+      .menu {
+        flex-direction: column;
+      }
+
+      .links-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .fotos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .horarios,
+      .beneficios-grid,
+      .depoimentos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu {
+        gap: 14px;
+        text-align: center;
+      }
+
+      .links-menu {
+        gap: 14px;
+      }
+
+      .links-menu a {
+        font-size: 14px;
+      }
+
+      .hero {
+        text-align: center;
+        min-height: 68vh;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .acoes-hero {
+        justify-content: center;
+      }
+
+      .cards,
+      .fotos {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .beneficio-card,
+      .depoimento-card {
+        text-align: center;
+      }
+
+      .foto {
+        height: 260px;
+      }
+
+      .secao {
+        padding: 38px 0;
+      }
+
+      .secao h2 {
+        font-size: 28px;
+      }
+
+      .mapa {
+        height: 260px;
+      }
+
+      .chamada-final h2 {
+        font-size: 30px;
+      }
+
+      .botao-menu,
+      .botao-principal,
+      .botao-secundario,
+      .botao-mapa {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+      }
+
+      .botao-flutuante {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
+        padding: 14px;
+        font-size: 15px;
+      }
+
+      footer {
+        padding-bottom: 75px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topo" id="inicio">
+    <nav class="menu">
+      <div class="logo">Barbearia Prime</div>
+
+      <div class="links-menu">
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#horarios">Horários</a>
+        <a href="#localizacao">Localização</a>
+      </div>
+
+      <a 
+        href="https://wa.me/5589999999999?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+        target="_blank"
+        rel="noopener"
+        class="botao-menu">
+        Agendar pelo WhatsApp
+      </a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-conteudo">
+        <span class="tag">Atendimento com hora marcada</span>
+
+        <h1>Seu corte no estilo certo, com acabamento profissional</h1>
+
+        <p>
+          Agende seu horário e tenha um atendimento tranquilo, sem espera e com o cuidado que seu visual merece.
+          Cortes modernos, barba alinhada e acabamento feito no detalhe.
+        </p>
+
+        <div class="acoes-hero">
+          <a 
+            href="https://wa.me/5589999999999?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+            target="_blank"
+            rel="noopener"
+            class="botao-principal">
+            Agendar pelo WhatsApp
+          </a>
+
+          <a href="#servicos" class="botao-secundario">
+            Ver serviços
+          </a>
+        </div>
+
+        <p class="aviso-rapido">
+          Clique no botão e fale direto com a barbearia.
+        </p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+
+    <section class="secao" id="servicos">
+      <h2>Escolha o serviço ideal para o seu visual</h2>
+
+      <p class="subtitulo">
+        Atendimento feito com cuidado, pontualidade e atenção ao acabamento.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Corte Masculino</h3>
+          <p>
+            Corte alinhado ao seu estilo, com acabamento limpo e atenção aos detalhes.
+          </p>
+          <strong>A partir de R$ 30,00</strong>
+        </div>
+
+        <div class="card">
+          <h3>Barba</h3>
+          <p>
+            Barba desenhada, alinhada e finalizada para deixar o visual mais limpo e elegante.
+          </p>
+          <strong>A partir de R$ 20,00</strong>
+        </div>
+
+        <div class="card">
+          <h3>Corte + Barba</h3>
+          <p>
+            O pacote ideal para sair com o visual completo: cabelo alinhado e barba bem feita.
+          </p>
+          <strong>A partir de R$ 45,00</strong>
+        </div>
+
+        <div class="card">
+          <h3>Sobrancelha</h3>
+          <p>
+            Acabamento discreto para valorizar o rosto sem exagero.
+          </p>
+          <strong>A partir de R$ 10,00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao beneficios">
+      <h2>Por que escolher a Barbearia Prime?</h2>
+
+      <p class="subtitulo">
+        Mais do que cortar cabelo, nosso objetivo é entregar uma experiência prática, confortável e com resultado profissional.
+      </p>
+
+      <div class="beneficios-grid">
+        <div class="beneficio-card">
+          <h3>Horário marcado</h3>
+          <p>
+            Você agenda pelo WhatsApp e evita perder tempo esperando atendimento.
+          </p>
+        </div>
+
+        <div class="beneficio-card">
+          <h3>Acabamento no detalhe</h3>
+          <p>
+            Cada corte é finalizado com cuidado para deixar o visual mais limpo e alinhado.
+          </p>
+        </div>
+
+        <div class="beneficio-card">
+          <h3>Ambiente profissional</h3>
+          <p>
+            Um espaço organizado, confortável e preparado para atender você com qualidade.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao galeria" id="galeria">
+      <h2>Veja nosso estilo de trabalho</h2>
+
+      <p class="subtitulo">
+        Alguns detalhes do nosso ambiente, atendimento e resultados. Aqui o foco é deixar você bem apresentado,
+        com conforto e qualidade.
+      </p>
+
+      <div class="fotos">
+        <div class="foto">
+          <img 
+            src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" 
+            alt="Corte masculino profissional"
+            onerror="this.parentElement.classList.add('sem-imagem'); this.remove();">
+        </div>
+
+        <div class="foto">
+          <img 
+            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" 
+            alt="Ambiente moderno de barbearia"
+            onerror="this.parentElement.classList.add('sem-imagem'); this.remove();">
+        </div>
+
+        <div class="foto">
+          <img 
+            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=80" 
+            alt="Barba profissional alinhada"
+            onerror="this.parentElement.classList.add('sem-imagem'); this.remove();">
+        </div>
+
+        <div class="foto">
+          <img 
+            src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80" 
+            alt="Espaço interno de barbearia"
+            onerror="this.parentElement.classList.add('sem-imagem'); this.remove();">
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>O que nossos clientes dizem</h2>
+
+      <p class="subtitulo">
+        A confiança de quem já passou por aqui também faz parte da nossa história.
+      </p>
+
+      <div class="depoimentos-grid">
+        <div class="depoimento-card">
+          <p>
+            “Atendimento rápido, ambiente agradável e corte muito bem feito. Recomendo demais.”
+          </p>
+          <strong>— João Silva</strong>
+        </div>
+
+        <div class="depoimento-card">
+          <p>
+            “Marquei pelo WhatsApp e fui atendido no horário. O acabamento ficou excelente.”
+          </p>
+          <strong>— Carlos Santos</strong>
+        </div>
+
+        <div class="depoimento-card">
+          <p>
+            “Ótimo lugar para cortar cabelo e fazer a barba. Atendimento profissional.”
+          </p>
+          <strong>— Pedro Oliveira</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao destaque" id="horarios">
+      <div class="conteudo-destaque">
+        <h2>Atendemos com horário marcado</h2>
+
+        <p class="subtitulo">
+          Evite espera. Chame no WhatsApp e veja o melhor horário disponível para o seu atendimento.
+        </p>
+
+        <div class="horarios">
+          <div class="horario-card">
+            <h3>Segunda a Sexta</h3>
+            <p>08h às 19h</p>
+          </div>
+
+          <div class="horario-card">
+            <h3>Sábado</h3>
+            <p>08h às 14h</p>
+          </div>
+
+          <div class="horario-card">
+            <h3>Domingo</h3>
+            <p>Fechado</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="localizacao">
+      <h2>Estamos perto de você</h2>
+
+      <p class="subtitulo">
+        Estamos no Centro, em uma localização de fácil acesso. Agende seu horário, chegue com tranquilidade e saia com o visual renovado.
+      </p>
+
+      <div class="localizacao-box">
+        <p>
+          <strong>Endereço</strong><br>
+          Rua Nome da Rua, nº 123 — Centro<br>
+          São Raimundo Nonato - PI
+        </p>
+
+        <iframe 
+          class="mapa"
+          src="https://www.google.com/maps?q=S%C3%A3o%20Raimundo%20Nonato%20PI&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <a 
+          href="https://www.google.com/maps/search/?api=1&query=S%C3%A3o%20Raimundo%20Nonato%20PI"
+          target="_blank" 
+          rel="noopener"
+          class="botao-mapa">
+          Como chegar
+        </a>
+      </div>
+    </section>
+
+    <section class="chamada-final">
+      <h2>Pronto para renovar seu visual?</h2>
+
+      <p>
+        Clique no botão abaixo e fale direto pelo WhatsApp. Escolha o melhor horário e confirme seu atendimento de forma rápida.
+      </p>
+
+      <a 
+        href="https://wa.me/5589999999999?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+        target="_blank"
+        rel="noopener"
+        class="botao-principal">
+        Agendar agora
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Barbearia Prime — Todos os direitos reservados.</p>
+  </footer>
+
+  <a 
+    href="https://wa.me/5589999999999?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+    target="_blank"
+    rel="noopener"
+    class="botao-flutuante">
+    Agendar pelo WhatsApp
+  </a>
+
+</body>
+</html>
